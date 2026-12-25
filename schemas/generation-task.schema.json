@@ -1,0 +1,782 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:holopod:generation-task:v1",
+  "title": "generation-task",
+  "type": "object",
+  "description": "逻辑任务与完整尝试账本",
+  "properties": {
+    "logicalTaskId": {
+      "type": "string",
+      "description": "逻辑任务编号，同次授权内稳定",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "characterId": {
+      "type": "string",
+      "description": "角色编号",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "identity": {
+      "type": "object",
+      "description": "固定字段以 UTF-8 编码，键按字典序递归排序，紧凑 JSON 后取 SHA-256",
+      "properties": {
+        "assetSha256": {
+          "type": "string",
+          "description": "小写十六进制 SHA-256",
+          "minLength": 1,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "state": {
+          "type": "string",
+          "description": "音乐状态",
+          "enum": [
+            "IDLE",
+            "AMBIENT",
+            "SOFT",
+            "RHYTHM",
+            "STRONG",
+            "CLIMAX",
+            "BEAT"
+          ]
+        },
+        "parameters": {
+          "type": "object",
+          "description": "规范化参数；固定单位，包含影响生成的输入",
+          "properties": {
+            "durationSeconds": {
+              "type": "integer",
+              "description": "模型请求秒数",
+              "minimum": 1
+            },
+            "ratio": {
+              "type": "string",
+              "description": "画幅",
+              "enum": [
+                "1:1"
+              ]
+            },
+            "resolution": {
+              "type": "string",
+              "description": "预设分辨率",
+              "enum": [
+                "720p"
+              ]
+            },
+            "generateAudio": {
+              "type": "boolean",
+              "description": "生成音轨"
+            },
+            "promptSha256": {
+              "type": "string",
+              "description": "小写十六进制 SHA-256",
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "seed": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "description": "固定随机种子",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "固定随机种子；未知或不适用时填 null"
+            }
+          },
+          "required": [
+            "durationSeconds",
+            "ratio",
+            "resolution",
+            "generateAudio",
+            "promptSha256",
+            "seed"
+          ],
+          "additionalProperties": false
+        },
+        "modelVersion": {
+          "type": "string",
+          "description": "模型版本",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "skillVersion": {
+          "type": "string",
+          "description": "Skill 版本",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "compilerVersion": {
+          "type": "string",
+          "description": "请求编译器版本",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        }
+      },
+      "required": [
+        "assetSha256",
+        "state",
+        "parameters",
+        "modelVersion",
+        "skillVersion",
+        "compilerVersion"
+      ],
+      "additionalProperties": false
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "description": "小写十六进制 SHA-256",
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "currency": {
+      "type": "string",
+      "description": "金额单位对应币种",
+      "enum": [
+        "CNY",
+        "USD"
+      ]
+    },
+    "budgetLimitMinor": {
+      "type": "integer",
+      "description": "总预算上限，最小货币单位",
+      "minimum": 0
+    },
+    "maxRedraws": {
+      "type": "integer",
+      "description": "允许重绘次数上限",
+      "minimum": 0
+    },
+    "redrawCount": {
+      "type": "integer",
+      "description": "已占用重绘次数",
+      "minimum": 0
+    },
+    "attempts": {
+      "type": "array",
+      "description": "按建立顺序留存全部尝试",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "description": "一次受理尝试与占款",
+        "properties": {
+          "attemptId": {
+            "type": "string",
+            "description": "唯一尝试编号",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "redrawOf": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "原尝试编号",
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "原尝试编号；未知或不适用时填 null"
+          },
+          "redrawApprovalRef": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "独立重绘授权记录",
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "独立重绘授权记录；未知或不适用时填 null"
+          },
+          "originalTaskId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "逻辑任务编号，同次授权内稳定",
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "逻辑任务编号，同次授权内稳定；未知或不适用时填 null"
+          },
+          "status": {
+            "type": "string",
+            "description": "当前状态",
+            "enum": [
+              "DRAFT",
+              "APPROVED",
+              "SUBMITTING",
+              "SUBMITTING_UNKNOWN",
+              "SUBMITTED",
+              "SUCCEEDED",
+              "FAILED",
+              "REJECTED",
+              "DEDUP_CONFIRMED"
+            ]
+          },
+          "history": {
+            "type": "array",
+            "description": "顺序状态日志",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "description": "依序追加状态事件",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "description": "任务状态",
+                  "enum": [
+                    "DRAFT",
+                    "APPROVED",
+                    "SUBMITTING",
+                    "SUBMITTING_UNKNOWN",
+                    "SUBMITTED",
+                    "SUCCEEDED",
+                    "FAILED",
+                    "REJECTED",
+                    "DEDUP_CONFIRMED"
+                  ]
+                },
+                "evidenceRef": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "description": "对账凭据或状态依据",
+                      "minLength": 1,
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "对账凭据或状态依据；未知或不适用时填 null"
+                }
+              },
+              "required": [
+                "status",
+                "evidenceRef"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "providerTaskId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "供应商任务号",
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "供应商任务号；未知或不适用时填 null"
+          },
+          "reservedMinor": {
+            "type": "integer",
+            "description": "该尝试仍预留的金额，最小货币单位",
+            "minimum": 0
+          },
+          "spentMinor": {
+            "type": "integer",
+            "description": "该尝试已发生费用，最小货币单位",
+            "minimum": 0
+          },
+          "promptSnapshot": {
+            "$ref": "#/$defs/promptSnapshot"
+          },
+          "reconciliation": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/reconciliation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "redrawApproval": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/redrawApproval"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "requestSeal": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/requestSeal"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "attemptId",
+          "redrawOf",
+          "redrawApprovalRef",
+          "originalTaskId",
+          "status",
+          "history",
+          "providerTaskId",
+          "reservedMinor",
+          "spentMinor",
+          "promptSnapshot",
+          "reconciliation",
+          "redrawApproval",
+          "requestSeal"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "anyOf": [
+              {
+                "properties": {
+                  "redrawOf": {
+                    "type": "null"
+                  },
+                  "redrawApprovalRef": {
+                    "type": "null"
+                  },
+                  "originalTaskId": {
+                    "type": "null"
+                  },
+                  "redrawApproval": {
+                    "type": "null"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "redrawOf": {
+                    "type": "string"
+                  },
+                  "redrawApprovalRef": {
+                    "type": "string"
+                  },
+                  "originalTaskId": {
+                    "type": "string"
+                  },
+                  "redrawApproval": {
+                    "type": "object"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "anyOf": [
+              {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "SUBMITTING_UNKNOWN",
+                      "SUBMITTING"
+                    ]
+                  },
+                  "reservedMinor": {
+                    "minimum": 1
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "DRAFT",
+                      "APPROVED",
+                      "SUBMITTED",
+                      "SUCCEEDED",
+                      "FAILED",
+                      "REJECTED",
+                      "DEDUP_CONFIRMED"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "anyOf": [
+              {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "DRAFT",
+                      "APPROVED"
+                    ]
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "requestSeal": {
+                    "type": "object"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "promptSnapshot": {
+      "$ref": "#/$defs/promptSnapshot"
+    },
+    "manifestId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "description": "清单编号"
+    },
+    "orderId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "description": "订单编号"
+    },
+    "batchId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "description": "批次编号"
+    }
+  },
+  "required": [
+    "logicalTaskId",
+    "characterId",
+    "identity",
+    "idempotencyKey",
+    "currency",
+    "budgetLimitMinor",
+    "maxRedraws",
+    "redrawCount",
+    "attempts",
+    "promptSnapshot",
+    "manifestId",
+    "orderId",
+    "batchId"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "promptSnapshot": {
+      "description": "编译完成、逐字封存的投喂正文与 UTF-8 摘要；进入发送阶段后即为实际请求文字",
+      "type": "object",
+      "properties": {
+        "text": {
+          "description": "完整投喂正文",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "text",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "reconciliation": {
+      "description": "核对人签署的供应商对账单",
+      "type": "object",
+      "properties": {
+        "recordId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "logicalTaskId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "contentKey": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "signature": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9+/]{86}==$"
+        },
+        "attemptId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "reviewerId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "checkedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+        },
+        "channel": {
+          "type": "string",
+          "enum": [
+            "provider_case",
+            "provider_ledger"
+          ]
+        },
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "confirmed_unaccepted",
+            "confirmed_accepted_duplicate",
+            "provider_dedup_guaranteed",
+            "unverified_timeout",
+            "not_found_unverified"
+          ]
+        },
+        "providerTaskId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "manifestId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "description": "清单编号"
+        },
+        "orderId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "description": "订单编号"
+        },
+        "batchId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "description": "批次编号"
+        }
+      },
+      "required": [
+        "recordId",
+        "logicalTaskId",
+        "contentKey",
+        "signature",
+        "attemptId",
+        "reviewerId",
+        "checkedAt",
+        "channel",
+        "verdict",
+        "providerTaskId",
+        "manifestId",
+        "orderId",
+        "batchId"
+      ],
+      "additionalProperties": false
+    },
+    "redrawApproval": {
+      "description": "独立人工针对该父尝试的一次预算授权",
+      "type": "object",
+      "properties": {
+        "recordId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "logicalTaskId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "contentKey": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "signature": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9+/]{86}==$"
+        },
+        "parentAttemptId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "childAttemptId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "approverId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "approvedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "one_redraw"
+          ]
+        },
+        "reconciliationId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "currency": {
+          "type": "string",
+          "enum": [
+            "CNY",
+            "USD"
+          ]
+        },
+        "maxCostMinor": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "manifestId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "description": "清单编号"
+        },
+        "orderId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "description": "订单编号"
+        },
+        "batchId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "description": "批次编号"
+        }
+      },
+      "required": [
+        "recordId",
+        "logicalTaskId",
+        "contentKey",
+        "signature",
+        "parentAttemptId",
+        "childAttemptId",
+        "approverId",
+        "approvedAt",
+        "scope",
+        "reconciliationId",
+        "currency",
+        "maxCostMinor",
+        "manifestId",
+        "orderId",
+        "batchId"
+      ],
+      "additionalProperties": false
+    },
+    "requestSeal": {
+      "type": "object",
+      "description": "提交前封存记录，Ed25519 签名覆盖正文摘要、内容键及完整归属",
+      "properties": {
+        "recordId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "manifestId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "orderId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "batchId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "logicalTaskId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "attemptId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "contentIdempotencyKey": {
+          "type": "string",
+          "description": "小写十六进制 SHA-256",
+          "minLength": 1,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "promptSha256": {
+          "type": "string",
+          "description": "小写十六进制 SHA-256",
+          "minLength": 1,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "signerId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "signature": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9+/]{86}==$"
+        }
+      },
+      "required": [
+        "recordId",
+        "manifestId",
+        "orderId",
+        "batchId",
+        "logicalTaskId",
+        "attemptId",
+        "contentIdempotencyKey",
+        "promptSha256",
+        "signerId",
+        "signature"
+      ],
+      "additionalProperties": false
+    },
+    "manifest": {
+      "type": "object",
+      "description": "同一审批范围的封闭清单，tasks 内每项按本文件根 Schema 校验",
+      "properties": {
+        "manifestId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "description": "清单编号"
+        },
+        "orderId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "description": "订单编号"
+        },
+        "batchId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "description": "批次编号"
+        },
+        "tasks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#"
+          }
+        }
+      },
+      "required": [
+        "manifestId",
+        "orderId",
+        "batchId",
+        "tasks"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

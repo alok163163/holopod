@@ -1,0 +1,29 @@
+{
+  "planId": "PLAN-01",
+  "characterId": "DEMO-01",
+  "state": "STRONG",
+  "beat": {
+    "bpm": 120,
+    "count": 8
+  },
+  "gaze": "先看右前方，再回镜头",
+  "expression": "抿唇后放松",
+  "weight": "左移后归中",
+  "depth": "脚离地稳定，右手略前伸",
+  "actionOrder": [
+    "先转眼，再随肩前伸，最后回收"
+  ],
+  "effectsTiming": "第四拍袖边短暂提亮",
+  "settle": "第八拍归中，回到起姿",
+  "loopSeam": "末帧与首帧站位、朝向和节拍相位连续",
+  "impactDelayMs": null,
+  "observableFacts": [
+    "双手位于身前"
+  ],
+  "confirmedSettings": [
+    "强拍时集中注意"
+  ],
+  "creativeChoices": [
+    "前四拍前伸，后四拍收回"
+  ]
+}

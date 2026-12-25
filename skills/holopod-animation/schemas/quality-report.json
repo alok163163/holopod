@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:holopod:quality-report:v1",
+  "title": "quality-report",
+  "type": "object",
+  "description": "质检与复测档案，样例为模拟记录",
+  "properties": {
+    "reportId": {
+      "type": "string",
+      "description": "报告编号",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "logicalTaskId": {
+      "type": "string",
+      "description": "逻辑任务编号，同次授权内稳定",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "originalClipRef": {
+      "type": "string",
+      "description": "离线档案引用",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "deviceRecordingRef": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "离线档案引用",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "离线档案引用；未知或不适用时填 null"
+    },
+    "issues": {
+      "type": "array",
+      "description": "原片或实拍问题",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "description": "问题定位",
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "问题来源",
+            "enum": [
+              "original",
+              "device"
+            ]
+          },
+          "timeMs": {
+            "type": "integer",
+            "description": "相对该素材开头毫秒",
+            "minimum": 0
+          },
+          "detail": {
+            "type": "string",
+            "description": "问题描述",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "source",
+          "timeMs",
+          "detail"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "checks": {
+      "type": "array",
+      "description": "逐项验收记录",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "description": "检查结果",
+        "properties": {
+          "item": {
+            "type": "string",
+            "description": "验收项",
+            "minLength": 1
+          },
+          "result": {
+            "type": "string",
+            "description": "初验结果",
+            "enum": [
+              "pass",
+              "fail",
+              "pending"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "device",
+              "original"
+            ]
+          }
+        },
+        "required": [
+          "item",
+          "result",
+          "source"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "reworkReasons": {
+      "type": "array",
+      "description": "返工原因",
+      "minItems": 0,
+      "items": {
+        "type": "string",
+        "description": "原因",
+        "minLength": 1
+      }
+    },
+    "costs": {
+      "type": "array",
+      "description": "费用明细，含失败费用",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "description": "单笔账目",
+        "properties": {
+          "attemptId": {
+            "type": "string",
+            "description": "费用关联尝试",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "category": {
+            "type": "string",
+            "description": "成本类别",
+            "enum": [
+              "generation",
+              "rework",
+              "labor",
+              "storage"
+            ]
+          },
+          "currency": {
+            "type": "string",
+            "description": "币种",
+            "enum": [
+              "CNY",
+              "USD"
+            ]
+          },
+          "amountMinor": {
+            "type": "integer",
+            "description": "最小货币单位",
+            "minimum": 0
+          },
+          "basis": {
+            "type": "string",
+            "description": "金额依据",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "attemptId",
+          "category",
+          "currency",
+          "amountMinor",
+          "basis"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "retests": {
+      "type": "array",
+      "description": "复测记录",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "description": "复测结果",
+        "properties": {
+          "recordingRef": {
+            "type": "string",
+            "description": "复测录像",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "conditions": {
+            "type": "string",
+            "description": "对照条件",
+            "minLength": 1
+          },
+          "result": {
+            "type": "string",
+            "description": "验收结论",
+            "enum": [
+              "pass",
+              "fail",
+              "pending"
+            ]
+          },
+          "observation": {
+            "type": "string",
+            "description": "复测观察",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "recordingRef",
+          "conditions",
+          "result",
+          "observation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "failureCaseIds": {
+      "type": "array",
+      "description": "关联失败案例编号",
+      "minItems": 0,
+      "items": {
+        "type": "string",
+        "description": "案例编号",
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+      }
+    },
+    "attemptId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "description": "受检成片所属尝试"
+    }
+  },
+  "required": [
+    "reportId",
+    "logicalTaskId",
+    "originalClipRef",
+    "deviceRecordingRef",
+    "issues",
+    "checks",
+    "reworkReasons",
+    "costs",
+    "retests",
+    "failureCaseIds",
+    "attemptId"
+  ],
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "properties": {
+        "deviceRecordingRef": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "properties": {
+        "issues": {
+          "items": {
+            "properties": {
+              "source": {
+                "enum": [
+                  "original"
+                ]
+              }
+            }
+          }
+        },
+        "checks": {
+          "items": {
+            "anyOf": [
+              {
+                "properties": {
+                  "source": {
+                    "enum": [
+                      "original"
+                    ]
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "result": {
+                    "enum": [
+                      "pending"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

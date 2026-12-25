@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:holopod:character:v1",
+  "title": "character",
+  "type": "object",
+  "description": "脱敏的角色与审权档案",
+  "properties": {
+    "characterId": {
+      "type": "string",
+      "description": "角色编号",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "reference": {
+      "type": "object",
+      "description": "图像资产标识",
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "description": "小写十六进制 SHA-256",
+          "minLength": 1,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "version": {
+          "type": "string",
+          "description": "版本标识",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        }
+      },
+      "required": [
+        "sha256",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "visibleClothing": {
+      "type": "array",
+      "description": "可见服饰",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "description": "可见服饰",
+        "minLength": 1
+      }
+    },
+    "unknownViews": {
+      "type": "array",
+      "description": "未知视角或被遮挡部位",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "description": "未知视角或被遮挡部位",
+        "minLength": 1
+      }
+    },
+    "confirmedPersonality": {
+      "type": "array",
+      "description": "经角色设定方确认的性格",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "description": "经角色设定方确认的性格",
+        "minLength": 1
+      }
+    },
+    "motionLimits": {
+      "type": "array",
+      "description": "可动范围",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "description": "可动范围",
+        "minLength": 1
+      }
+    },
+    "observableFacts": {
+      "type": "array",
+      "description": "画面可直接观察到的事实",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "description": "画面可直接观察到的事实",
+        "minLength": 1
+      }
+    },
+    "creativeChoices": {
+      "type": "array",
+      "description": "本次演出创作选择",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "description": "本次演出创作选择",
+        "minLength": 1
+      }
+    },
+    "rights": {
+      "type": "object",
+      "description": "授权与复核",
+      "properties": {
+        "scope": {
+          "type": "string",
+          "description": "用途",
+          "enum": [
+            "internal_preview",
+            "device_test",
+            "commercial_delivery"
+          ]
+        },
+        "basisRef": {
+          "type": "string",
+          "description": "审权材料编号",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "reviewStatus": {
+          "type": "string",
+          "description": "审核结论",
+          "enum": [
+            "pending",
+            "approved",
+            "denied"
+          ]
+        },
+        "restrictions": {
+          "type": "array",
+          "description": "许可边界",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "description": "许可边界",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "scope",
+        "basisRef",
+        "reviewStatus",
+        "restrictions"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "characterId",
+    "reference",
+    "visibleClothing",
+    "unknownViews",
+    "confirmedPersonality",
+    "motionLimits",
+    "observableFacts",
+    "creativeChoices",
+    "rights"
+  ],
+  "additionalProperties": false
+}

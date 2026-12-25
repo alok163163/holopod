@@ -1,0 +1,72 @@
+Node v26.14.0
+Command: node <workspace>/holopod-v3/schemas/validate.mjs
+PASS schema + sample character
+PASS schema + sample motion-plan
+PASS schema + sample generation-task
+PASS schema + sample device-profile
+PASS schema + sample quality-report
+PASS 同清单两项独立内容与质检成片、费用尝试关联
+PASS 对账签名、独立人工授权、足额占款与父子尝试绑定 confirmed_unaccepted
+PASS 对账签名、独立人工授权、足额占款与父子尝试绑定 provider_dedup_guaranteed
+PASS 确认已受理，绑定供应商号继续原尝试
+PASS 已受理尝试从 SUBMITTED 合法结案 SUCCEEDED
+PASS 已受理尝试从 SUBMITTED 合法结案 FAILED
+PASS 模拟实测档案，恒帧率导出与击点顺序一致
+PASS 首响应 80ms，可见播放 100ms，击点 150ms，偏移 70ms
+PASS 首响应 80ms，可见播放 100ms，击点 180ms，偏移 100ms
+PASS 首响应 80ms，可见播放 100ms，击点 80ms，偏移 0ms
+PASS 有签名但证据不确定，维持冻结与占款 unverified_timeout
+PASS 有签名但证据不确定，维持冻结与占款 not_found_unverified
+PASS rejected 有效已受理签单与匹配远端号，状态和轨迹截断至 SUBMITTING
+PASS rejected 整体替换两份投喂正文、摘要与内容键
+PASS rejected 冻结记录无封存签单
+PASS rejected 冻结封存签名无效
+PASS rejected 跳过冻结直接进入 REJECTED unverified_timeout
+PASS rejected 跳过冻结直接进入 REJECTED not_found_unverified
+PASS rejected 有供应商作业号却按未受理授权重绘
+PASS rejected 篡改历史编码样本
+PASS rejected 篡改历史探测来源
+PASS rejected 七态挪用另一态文件与哈希
+PASS rejected 恶意抬高 fps 将已确认历史导出压到 1ms
+PASS rejected 击点晚于视频结束
+PASS rejected 首响应 80ms，可见播放 100ms，击点 181ms，晚于终点 1ms
+PASS rejected 缺少角色编号
+PASS rejected 非法音乐状态
+PASS rejected 七态映射缺失
+PASS rejected 负数费用
+PASS rejected 冻结后另开授权重绘
+PASS rejected 冻结后原尝试再次提交
+PASS rejected 无核对依据解冻
+PASS rejected 预算超支
+PASS rejected 替换参数沿用旧键
+PASS rejected 虚报实机确认
+PASS rejected 伪造重绘父任务
+PASS rejected 缺失投喂正文
+PASS rejected 篡改尝试投喂正文
+PASS rejected 任务正文与内容键提示词摘要脱节
+PASS rejected 可信单据仅证实超时即解冻重绘
+PASS rejected 可信单据查无记录即解冻重绘
+PASS rejected 篡改真实对账单
+PASS rejected 仅持审批占位引用
+PASS rejected 自动化冒充人工
+PASS rejected 冒用真实审批人但篡改授权范围
+PASS rejected 授权重绘超过单次上限
+PASS rejected 授权重绘超过总预算
+PASS rejected 授权重绘超过次数
+PASS rejected 已确认受理的任务以重绘代替续查
+PASS rejected 无实拍记录设备问题
+PASS rejected 无实拍记录设备通过
+PASS rejected 质量报告逻辑任务空白
+PASS rejected 质检报告尝试不属于成片任务
+PASS rejected 质检费用尝试号跨任务
+PASS rejected 首响应 80ms，可见播放 100ms，击点 79ms，早于起点 1ms
+PASS rejected 1ms 导出报 confirmed
+PASS rejected 容器远短于视频轨
+PASS rejected 复用签名审批到另一子尝试
+PASS rejected 同一清单内不同逻辑任务复用内容键
+PASS rejected 在第二份清单重放第一份清单的请求封存
+PASS rejected 第二份清单有合法封存，重放原签名对账与重绘授权
+PASS rejected 独立审批的跨清单重放
+PASS rejected 清单批次与任务归属不同
+OK: 5 schemas, 5 samples, 12 positive scenarios, 51 expected rejections.
+exit 0

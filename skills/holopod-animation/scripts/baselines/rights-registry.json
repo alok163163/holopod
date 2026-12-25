@@ -1,0 +1,26 @@
+[
+  {
+    "basisRef": "DEMO-RIGHTS-01",
+    "characterId": "DEMO-01",
+    "assetSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "allowedScopes": [
+      "internal_preview"
+    ],
+    "reviewStatus": "approved",
+    "sourceViewType": "single_front_raw",
+    "disallowedScopes": [],
+    "operationalObligations": []
+  },
+  {
+    "basisRef": "RIGHTS-SAMPLE-01",
+    "characterId": "CHAR-SAMPLE-01",
+    "assetSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "allowedScopes": [
+      "internal_preview"
+    ],
+    "reviewStatus": "approved",
+    "sourceViewType": "single_front_raw",
+    "disallowedScopes": [],
+    "operationalObligations": []
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "state": "STRONG",
+  "reportId": "QC-HP81-EXP006-FIRST-PROBE",
+  "logicalTaskId": "HP81-EXP006-FIRST",
+  "attemptId": "ATT-01",
+  "originalClipRef": "ASSET-CLIP-HP81-EXP006-01",
+  "deviceRecordingRef": null,
+  "container": "mp4",
+  "codec": "h264",
+  "width": 960,
+  "height": 960,
+  "fps": 24,
+  "audio": "none",
+  "pixelFormat": "yuv420p",
+  "exportFrames": 121,
+  "exportDurationMs": 5042,
+  "containerDurationMs": 5042,
+  "triggerLatencyMs": null,
+  "impactLatencyMs": null,
+  "devicePlaybackMs": null
+}

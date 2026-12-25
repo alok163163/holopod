@@ -1,0 +1,38 @@
+[
+  {
+    "recordId": "SEAL-01",
+    "manifestId": "MANIFEST-01",
+    "orderId": "ORDER-01",
+    "batchId": "BATCH-01",
+    "logicalTaskId": "TASK-01",
+    "attemptId": "ATT-01",
+    "contentIdempotencyKey": "5f6d2535ca68593a540e46c880a7a83686efe6d090ea089fa0040433663d972e",
+    "promptSha256": "15c03558bf2685bc66ad1928e69ace6022f5c73dd79cab81bcec662ca9ff6bcb",
+    "signerId": "request-sealer-01",
+    "signature": "a2AHM5VJfYKQJr9B0ebwUdKRecz9yeaQC1FJH+CDm1m6EcJujQz7g77oH0GZe4Lu+EeWb8vI3+hEYaOsgKJBDw=="
+  },
+  {
+    "recordId": "SEAL-SEPARATE-MANIFEST",
+    "manifestId": "MANIFEST-02",
+    "orderId": "ORDER-01",
+    "batchId": "BATCH-01",
+    "logicalTaskId": "TASK-01",
+    "attemptId": "ATT-01",
+    "contentIdempotencyKey": "5f6d2535ca68593a540e46c880a7a83686efe6d090ea089fa0040433663d972e",
+    "promptSha256": "15c03558bf2685bc66ad1928e69ace6022f5c73dd79cab81bcec662ca9ff6bcb",
+    "signerId": "request-sealer-01",
+    "signature": "5VEyco0ezxCjqE6vU5dgHqNyvqNE2zyxphvhe7Fuk2yGrx9NF274FufBiOHT82Ncifl9Ks8P0+R+1eZCBU2LCQ=="
+  },
+  {
+    "recordId": "SEAL-02",
+    "manifestId": "MANIFEST-01",
+    "orderId": "ORDER-01",
+    "batchId": "BATCH-01",
+    "logicalTaskId": "DEMO-REVIEWED-TASK",
+    "attemptId": "DEMO-REVIEWED-ATTEMPT",
+    "contentIdempotencyKey": "981f316636a7d367435aa2c45debe4aeebbb236d1c2615c0146e8bfd40076771",
+    "promptSha256": "15c03558bf2685bc66ad1928e69ace6022f5c73dd79cab81bcec662ca9ff6bcb",
+    "signerId": "request-sealer-01",
+    "signature": "cuNs4g0dWPPJOKwHc03S7gpPTiXLQFWs+Ax+aS17ngDvvOr1DLu323hK6sn30YxIMUHcHDoUN7ZgrC76vU6hDg=="
+  }
+]

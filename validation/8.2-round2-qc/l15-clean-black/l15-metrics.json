@@ -1,0 +1,131 @@
+{
+  "taskId": "HP82-L15-CLEAN-25",
+  "safeCircleScale": {
+    "scaleFactor": 0.98,
+    "centerXY": [
+      480.0,
+      480.0
+    ],
+    "decodedSubjectYRangeGt20": [
+      60,
+      927
+    ],
+    "decodedSubjectXRangeGt20": [
+      226,
+      779
+    ],
+    "antennaeMinYGe60": true,
+    "shoeSolesMaxYLe926": false,
+    "macroblock58ClearYGe928": true
+  },
+  "sourceRef": {
+    "filename": "CHONGNIANG-V1-STRONG-HP82-2AV2.mp4",
+    "sizeBytes": 3006496,
+    "sha256": "d8965d16c2931c6037611b60d2104a98bbba8511fbc31d01930c1549b65d1136"
+  },
+  "outputRef": {
+    "relativePath": "validation/8.2-round2-qc/l15-clean-black/HP82-L15-clean-black.mp4",
+    "filename": "HP82-L15-clean-black.mp4",
+    "sizeBytes": 6712652,
+    "sha256": "fe00da7bde4428a54ea34770e6899e1ad93ff8e28a37e2b625b7445160a4af74",
+    "moovBeforeMdat": true,
+    "ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "High",
+          "codec_type": "video",
+          "width": 960,
+          "height": 960,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "24/1",
+          "avg_frame_rate": "24/1",
+          "nb_frames": "121"
+        }
+      ],
+      "format": {
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration": "5.041667",
+        "size": "6712652"
+      }
+    }
+  },
+  "processingSeconds": 52.03,
+  "totalSeconds": 59.029,
+  "borderAndFloorBeforeL1": {
+    "top45_max_limited_y": 58,
+    "left24_max_limited_y": 82,
+    "right24_max_limited_y": 97,
+    "perimeter_max_limited_y": 97,
+    "floor_bot20_mid_max_limited_y": 137,
+    "floor_bot20_full_max_limited_y": 137,
+    "below_y928_max_limited_y": 207,
+    "below_y928_max_rgb": 247,
+    "below_y928_nonblack_px_total": 3717120,
+    "below_y936_max_rgb": 182,
+    "below_y936_nonblack_px_total": 2787840,
+    "perimeter_nonblack_rgb_px_total": 12735161
+  },
+  "borderAndFloorPreEncodeL15": {
+    "top45_max_limited_y": 16,
+    "left24_max_limited_y": 16,
+    "right24_max_limited_y": 16,
+    "perimeter_max_limited_y": 16,
+    "floor_bot20_mid_max_limited_y": 16,
+    "below_y928_max_limited_y": 16,
+    "below_y928_uv_max_abs_dev": 0
+  },
+  "borderAndFloorAfterL15": {
+    "top45_max_limited_y": 16,
+    "left24_max_limited_y": 16,
+    "right24_max_limited_y": 16,
+    "perimeter_max_limited_y": 16,
+    "floor_bot20_mid_max_limited_y": 16,
+    "floor_bot20_full_max_limited_y": 16,
+    "below_y928_max_limited_y": 16,
+    "below_y928_max_rgb": 0,
+    "below_y928_nonblack_px_total": 0,
+    "below_y936_max_rgb": 0,
+    "below_y936_nonblack_px_total": 0,
+    "perimeter_nonblack_rgb_px_total": 0
+  },
+  "subjectInteriorFidelity": {
+    "preScaleCorePixelsTotalAcross121f": 31202197,
+    "preScaleCoreYMaxAbsDiff": 0,
+    "scaledCorePixelsTotalAcross121f": 29969640,
+    "scaledCorePixelsMeanPerFrame": 247683.0,
+    "postEncodeScaledCoreYMAD": 0.6592,
+    "coreLumaMeanL1": 120.8857,
+    "coreLumaMeanL15": 120.4942,
+    "coreLumaMeanDrift": -0.3915
+  },
+  "contactShadowCutSummary": {
+    "shoeColumnsYCutMin": 928,
+    "shoeColumnsYCutMedian": 935.0,
+    "shoeColumnsYCutMax": 936
+  },
+  "temporal": {
+    "l1PeakInterframeYDelta": 0.9524,
+    "l15PeakInterframeYDelta": 0.9899,
+    "l15PeakInterframeRGBDelta": 1.1471
+  },
+  "hardChecks": {
+    "preEncodePerimeterAndFloorMaxYLe16": true,
+    "postEncodePerimeterMaxLimitedYLe16": true,
+    "postEncodeFloorMaxLimitedYLe16": true,
+    "postEncodeBelowY928PureBlack": true,
+    "postEncodePerimeterPureBlackRgb": true,
+    "antennaeMinYGe60": true,
+    "shoeSolesMaxYLe926": false,
+    "preScaleInteriorZeroDrift": true,
+    "moovBeforeMdat": true
+  },
+  "verifyImages": [
+    "validation/8.2-round2-qc/l15-clean-black/verify/compare_L1_vs_L15_keyframes.png",
+    "validation/8.2-round2-qc/l15-clean-black/verify/zoom_top_hair_beam_edge.png",
+    "validation/8.2-round2-qc/l15-clean-black/verify/zoom_shoes_socks_floor_edge.png",
+    "validation/8.2-round2-qc/l15-clean-black/verify/zoom_sleeves_ribbons_edge.png"
+  ]
+}

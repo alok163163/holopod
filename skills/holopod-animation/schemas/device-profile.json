@@ -1,0 +1,520 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:holopod:device-profile:v1",
+  "title": "device-profile",
+  "type": "object",
+  "description": "历史对照片与待确认设备档案",
+  "properties": {
+    "profileId": {
+      "type": "string",
+      "description": "档案编号",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "status": {
+      "type": "string",
+      "description": "硬件验证状态",
+      "enum": [
+        "pending_device_test",
+        "confirmed"
+      ]
+    },
+    "container": {
+      "type": "string",
+      "description": "历史封装",
+      "enum": [
+        "mp4"
+      ]
+    },
+    "codec": {
+      "type": "string",
+      "description": "历史视频编码",
+      "enum": [
+        "hevc",
+        "h264"
+      ]
+    },
+    "width": {
+      "type": "integer",
+      "description": "宽像素",
+      "minimum": 1
+    },
+    "height": {
+      "type": "integer",
+      "description": "高像素",
+      "minimum": 1
+    },
+    "fps": {
+      "type": "number",
+      "description": "帧率",
+      "minimum": 1,
+      "maximum": 120
+    },
+    "pixelFormat": {
+      "type": "string",
+      "description": "像素格式及色彩",
+      "minLength": 1
+    },
+    "audio": {
+      "type": "string",
+      "description": "播放样片音轨",
+      "enum": [
+        "aac",
+        "none"
+      ]
+    },
+    "background": {
+      "type": "string",
+      "description": "黑底验收",
+      "minLength": 1
+    },
+    "safeArea": {
+      "type": "object",
+      "description": "归一化可视矩形，待实测",
+      "properties": {
+        "left": {
+          "anyOf": [
+            {
+              "type": "number",
+              "description": "左",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "左；未知或不适用时填 null"
+        },
+        "top": {
+          "anyOf": [
+            {
+              "type": "number",
+              "description": "上",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "上；未知或不适用时填 null"
+        },
+        "right": {
+          "anyOf": [
+            {
+              "type": "number",
+              "description": "右",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "右；未知或不适用时填 null"
+        },
+        "bottom": {
+          "anyOf": [
+            {
+              "type": "number",
+              "description": "下",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "下；未知或不适用时填 null"
+        }
+      },
+      "required": [
+        "left",
+        "top",
+        "right",
+        "bottom"
+      ],
+      "additionalProperties": false
+    },
+    "states": {
+      "type": "object",
+      "description": "七态映射，循环与切换均为待测假设",
+      "properties": {
+        "IDLE": {
+          "$ref": "#/$defs/statePlayback"
+        },
+        "AMBIENT": {
+          "$ref": "#/$defs/statePlayback"
+        },
+        "SOFT": {
+          "$ref": "#/$defs/statePlayback"
+        },
+        "RHYTHM": {
+          "$ref": "#/$defs/statePlayback"
+        },
+        "STRONG": {
+          "$ref": "#/$defs/statePlayback"
+        },
+        "CLIMAX": {
+          "$ref": "#/$defs/statePlayback"
+        },
+        "BEAT": {
+          "$ref": "#/$defs/statePlayback"
+        }
+      },
+      "required": [
+        "IDLE",
+        "AMBIENT",
+        "SOFT",
+        "RHYTHM",
+        "STRONG",
+        "CLIMAX",
+        "BEAT"
+      ],
+      "additionalProperties": false
+    },
+    "deviceModel": {
+      "description": "设备型号，待确认时为 null",
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "firmwareVersion": {
+      "description": "固件版本，待确认时为 null",
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "measurementRef": {
+      "description": "测试条件、触发与实拍记录的档案引用，待确认时为 null",
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "historicalEncodings": {
+      "description": "两组对照样本",
+      "type": "object",
+      "properties": {
+        "thirdEdition": {
+          "description": "历史原片探测记录",
+          "type": "object",
+          "properties": {
+            "source": {
+              "description": "素材目录与文件范围",
+              "type": "string",
+              "minLength": 1
+            },
+            "width": {
+              "type": "integer",
+              "description": "宽像素",
+              "minimum": 1
+            },
+            "height": {
+              "type": "integer",
+              "description": "高像素",
+              "minimum": 1
+            },
+            "fps": {
+              "type": "number",
+              "description": "帧率",
+              "minimum": 1,
+              "maximum": 120
+            },
+            "container": {
+              "type": "string",
+              "description": "历史封装",
+              "enum": [
+                "mp4"
+              ]
+            },
+            "codec": {
+              "type": "string",
+              "description": "历史视频编码",
+              "enum": [
+                "hevc",
+                "h264"
+              ]
+            },
+            "audio": {
+              "type": "string",
+              "description": "播放样片音轨",
+              "enum": [
+                "aac",
+                "none"
+              ]
+            },
+            "audioKbps": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "source",
+            "width",
+            "height",
+            "fps",
+            "container",
+            "codec",
+            "audio",
+            "audioKbps"
+          ],
+          "additionalProperties": false
+        },
+        "yixiV4": {
+          "description": "历史原片探测记录",
+          "type": "object",
+          "properties": {
+            "source": {
+              "description": "素材目录与文件范围",
+              "type": "string",
+              "minLength": 1
+            },
+            "width": {
+              "type": "integer",
+              "description": "宽像素",
+              "minimum": 1
+            },
+            "height": {
+              "type": "integer",
+              "description": "高像素",
+              "minimum": 1
+            },
+            "fps": {
+              "type": "number",
+              "description": "帧率",
+              "minimum": 1,
+              "maximum": 120
+            },
+            "container": {
+              "type": "string",
+              "description": "历史封装",
+              "enum": [
+                "mp4"
+              ]
+            },
+            "codec": {
+              "type": "string",
+              "description": "历史视频编码",
+              "enum": [
+                "hevc",
+                "h264"
+              ]
+            },
+            "audio": {
+              "type": "string",
+              "description": "播放样片音轨",
+              "enum": [
+                "aac",
+                "none"
+              ]
+            },
+            "audioKbps": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "source",
+            "width",
+            "height",
+            "fps",
+            "container",
+            "codec",
+            "audio",
+            "audioKbps"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "thirdEdition",
+        "yixiV4"
+      ],
+      "additionalProperties": false
+    },
+    "probeBaselineSha256": {
+      "type": "string",
+      "description": "SHA-256 小写十六进制摘要",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "profileId",
+    "status",
+    "container",
+    "codec",
+    "width",
+    "height",
+    "fps",
+    "pixelFormat",
+    "audio",
+    "background",
+    "safeArea",
+    "states",
+    "deviceModel",
+    "firmwareVersion",
+    "measurementRef",
+    "historicalEncodings",
+    "probeBaselineSha256"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "statePlayback": {
+      "type": "object",
+      "description": "单个音乐状态的素材映射、拟验规则与三类时长",
+      "properties": {
+        "fileName": {
+          "type": "string",
+          "description": "样片文件名",
+          "minLength": 1,
+          "pattern": "^[^/\\\\]+[.]mp4$"
+        },
+        "playMode": {
+          "type": "string",
+          "description": "拟验播放模式",
+          "enum": [
+            "loop",
+            "once"
+          ]
+        },
+        "preemption": {
+          "type": "string",
+          "description": "拟验抢占策略",
+          "minLength": 1
+        },
+        "switchRule": {
+          "type": "string",
+          "description": "切换与恢复",
+          "minLength": 1
+        },
+        "modelRequestSeconds": {
+          "type": "integer",
+          "description": "V5 预览请求秒数，与历史导出分属不同素材",
+          "minimum": 1
+        },
+        "exportFrames": {
+          "type": "integer",
+          "description": "第三版历史原片解码帧数",
+          "minimum": 1,
+          "maximum": 1800
+        },
+        "exportDurationMs": {
+          "type": "integer",
+          "description": "第三版视频轨解码时长，毫秒取整",
+          "minimum": 8,
+          "maximum": 15000
+        },
+        "devicePlaybackMs": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "description": "实测播放时长，毫秒",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "实测播放时长，毫秒；未知或不适用时填 null"
+        },
+        "triggerLatencyMs": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "description": "触发到可见动作，毫秒",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "触发到可见动作，毫秒；未知或不适用时填 null"
+        },
+        "impactLatencyMs": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "description": "触发到可见动作，毫秒",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "触发到目标击点的延迟，单位毫秒，未测或不适用时为 null"
+        },
+        "providerReportedDurationMs": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "description": "模型服务实际回报的时长，缺失为 null"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "containerDurationMs": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "媒体容器探测时长，毫秒"
+        },
+        "fileSha256": {
+          "type": "string",
+          "description": "SHA-256 小写十六进制摘要",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "fileName",
+        "playMode",
+        "preemption",
+        "switchRule",
+        "modelRequestSeconds",
+        "exportFrames",
+        "exportDurationMs",
+        "devicePlaybackMs",
+        "triggerLatencyMs",
+        "impactLatencyMs",
+        "providerReportedDurationMs",
+        "containerDurationMs",
+        "fileSha256"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

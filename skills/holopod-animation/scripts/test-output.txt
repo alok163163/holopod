@@ -1,0 +1,273 @@
+PASS character schema identical (bytes + structure)
+PASS motion-plan schema identical (bytes + structure)
+PASS generation-task schema identical (bytes + structure)
+PASS device-profile schema identical (bytes + structure)
+PASS quality-report schema identical (bytes + structure)
+PASS unconventional or relative path rejected
+PASS unconventional or relative path rejected
+PASS unconventional or relative path rejected
+PASS unconventional or relative path rejected
+PASS unconventional or relative path rejected
+PASS unconventional or relative path rejected
+PASS unconventional or relative path rejected
+PASS unconventional or relative path rejected
+PASS unconventional or relative path rejected
+PASS unconventional or relative path rejected
+PASS unconventional or relative path rejected
+PASS unconventional or relative path rejected
+PASS unconventional or relative path rejected
+PASS unconventional or relative path rejected
+PASS numeric fraction 3/4侧转
+PASS numeric fraction 1/2
+PASS numeric fraction 16/9
+PASS numeric fraction 9/21
+PASS reject spaced slash: 向左 / 向右
+PASS reject spaced slash: 中文目录 / 文件
+PASS reject spaced slash: 角色素材 / 备份.png
+PASS approved asset and scope internal_preview
+PASS approved asset and scope device_test
+PASS approved asset and scope commercial_delivery
+PASS conflicting sales restriction 禁止对外销售
+PASS conflicting sales restriction 不可售卖
+PASS conflicting sales restriction 不得盈利
+PASS conflicting sales restriction 禁止变现
+PASS conflicting sales restriction 仅限个人
+PASS conflicting sales restriction 仅限学习
+PASS conflicting sales restriction 仅限测试
+PASS conflicting sales restriction 仅作演示
+PASS conflicting sales restriction 不可对外分发
+PASS conflicting sales restriction personal use only
+PASS conflicting sales restriction for testing only
+PASS conflicting sales restriction demo only
+PASS conflicting sales restriction no resale
+PASS conflicting sales restriction no monetization
+PASS conflicting sales restriction not for sale
+PASS character restriction: 商业交付不在许可范围
+PASS registry restriction: 商业交付不在许可范围
+PASS character restriction: 商业用途未涵盖
+PASS registry restriction: 商业用途未涵盖
+PASS character restriction: 商用需另行审批
+PASS registry restriction: 商用需另行审批
+PASS character restriction: 商用须单独授权
+PASS registry restriction: 商用须单独授权
+PASS character restriction: 商业使用除外
+PASS registry restriction: 商业使用除外
+PASS character restriction: commercial delivery requires separate approval
+PASS registry restriction: commercial delivery requires separate approval
+PASS character restriction: commercial use excluded
+PASS registry restriction: commercial use excluded
+PASS character restriction: 对外交付待确认
+PASS registry restriction: 对外交付待确认
+PASS character restriction: 对外发布排除在外
+PASS registry restriction: 对外发布排除在外
+PASS character restriction: external distribution subject to prior consent
+PASS registry restriction: external distribution subject to prior consent
+PASS character restriction: 仅限上机
+PASS registry restriction: 仅限上机
+PASS character restriction: 禁止盈利
+PASS registry restriction: 禁止盈利
+PASS character restriction: 不得售卖
+PASS registry restriction: 不得售卖
+PASS character restriction: 仅限非商业展示
+PASS registry restriction: 仅限非商业展示
+PASS character restriction: 不得对外收费交付
+PASS registry restriction: 不得对外收费交付
+PASS character restriction: 禁止商业化变现
+PASS registry restriction: 禁止商业化变现
+PASS character restriction: 不可商用
+PASS registry restriction: 不可商用
+PASS character restriction: not for profit
+PASS registry restriction: not for profit
+PASS character restriction: no commercial distribution
+PASS registry restriction: no commercial distribution
+PASS character restriction: 不得付费交付
+PASS registry restriction: 不得付费交付
+PASS character restriction: only for personal use
+PASS registry restriction: only for personal use
+PASS compatible independent restrictions preserve approved commercial use
+PASS approved commercial use with technical and attribution requirements
+PASS exactly registered commercial delivery obligations allow a draft
+PASS legacy internal-preview grant permits a separate commercial prohibition
+PASS trusted denial of the internal preview grant is rejected
+PASS unregistered character clause: Commercial use is barred
+PASS trusted restrictions: Commercial use is barred
+PASS trusted operationalObligations: Commercial use is barred
+PASS unregistered character clause: Device testing is barred
+PASS trusted restrictions: Device testing is barred
+PASS trusted operationalObligations: Device testing is barred
+PASS unregistered character clause: 商业交付不在许可范围
+PASS trusted restrictions: 商业交付不在许可范围
+PASS trusted operationalObligations: 商业交付不在许可范围
+PASS unregistered character clause: 商用需另行审批
+PASS trusted restrictions: 商用需另行审批
+PASS trusted operationalObligations: 商用需另行审批
+PASS unregistered character clause: commercial delivery requires separate approval
+PASS trusted restrictions: commercial delivery requires separate approval
+PASS trusted operationalObligations: commercial delivery requires separate approval
+PASS unregistered character clause: 上机须经重新核准
+PASS trusted restrictions: 上机须经重新核准
+PASS trusted operationalObligations: 上机须经重新核准
+PASS unreviewed addition rejected even alongside an approved obligation: device_test
+PASS unreviewed addition rejected even alongside an approved obligation: commercial_delivery
+PASS allowed and disallowed scopes must be disjoint even outside requested scope
+PASS legacy restrictions cannot grant an unregistered execution requirement
+PASS character device restriction: 设备测试不在许可范围
+PASS registry device restriction: 设备测试不在许可范围
+PASS character device restriction: 上机须另行授权
+PASS registry device restriction: 上机须另行授权
+PASS character device restriction: device testing subject to prior approval
+PASS registry device restriction: device testing subject to prior approval
+PASS registry restricts device test: 仅限预览
+PASS registry restricts device test: 仅限内部
+PASS registry restricts device test: preview only
+PASS registry restricts device test: internal only
+PASS conflicting device restriction 仅限内部预览
+PASS conflicting device restriction 仅限个人演示
+PASS reject masked or unregistered rights basis
+PASS reject masked or unregistered rights basis
+PASS reject masked or unregistered rights basis
+PASS reject masked or unregistered rights basis
+PASS reject masked or unregistered rights basis
+PASS reject masked or unregistered rights basis
+PASS reject masked or unregistered rights basis
+PASS reject masked or unregistered rights basis
+PASS reject masked or unregistered rights basis
+PASS registry binding allowedScopes
+PASS registry binding assetSha256
+PASS registry binding characterId
+PASS registry binding reviewStatus
+PASS registry cannot be supplied in request options
+PASS reject blank text in observableFacts
+PASS reject blank text in confirmedPersonality
+PASS reject blank text in creativeChoices
+PASS reject blank text in visibleClothing
+PASS reject blank text in unknownViews
+PASS reject blank text in motionLimits
+PASS reject blank text in observableFacts
+PASS reject blank text in confirmedSettings
+PASS reject blank text in creativeChoices
+PASS reject blank text in actionOrder
+PASS section two declares default and first/last input roles
+PASS invalid input role rejected
+PASS first/last requires registered anchor: three_view
+PASS first/last requires registered anchor: single_front_raw
+PASS first/last requires registered anchor: undefined
+PASS character cannot declare source type
+PASS reject BEAT loop in validation and compilation
+PASS reject BEAT loop_or_transition in validation and compilation
+PASS SKILL.md built-in JSON examples compile to a valid six-section draft
+PASS commercial conflict: 禁止商用
+PASS commercial conflict: 禁商用
+PASS commercial conflict: 不可商用
+PASS commercial conflict: 不得用于商业
+PASS commercial conflict: 禁止商业
+PASS commercial conflict: 仅限内部
+PASS commercial conflict: 仅限预览
+PASS commercial conflict: 非商
+PASS commercial conflict: non-commercial
+PASS commercial conflict: internal only
+PASS commercial conflict: 仅限设备测试
+PASS invalid rights basis: ""
+PASS invalid rights basis: " "
+PASS invalid rights basis: "TBD"
+PASS invalid rights basis: "TODO"
+PASS invalid rights basis: "RIGHTS-PLACEHOLDER-01"
+PASS invalid rights basis: "待补"
+PASS invalid rights basis: "待审"
+PASS invalid rights basis: "NONE"
+PASS invalid rights basis: "N/A"
+PASS unrecognized paid_generation scope rejected
+PASS sensitive text rejected
+PASS sensitive text rejected
+PASS sensitive text rejected
+PASS sensitive text rejected
+PASS sensitive text rejected
+PASS sensitive text rejected
+PASS sensitive text rejected
+PASS fresh authorized media uses its own format and timing
+PASS deterministic text, UTF-8 digest, key and unsigned DRAFT
+PASS seed changes content key
+PASS generateAudio changes content key
+PASS modelVersion changes content key
+PASS skillVersion changes content key
+PASS motion changes text hash and key
+PASS reject pending
+PASS reject denied
+PASS reject unauthorized marker
+PASS reject missing scope
+PASS reject scope mismatch
+PASS reject private prompt input
+PASS complete character, seven states and linked report
+PASS reject missing state
+PASS reject duplicate state
+PASS reject missing observableFacts
+PASS reject missing confirmedSettings
+PASS reject missing creativeChoices
+PASS reject invalid state
+PASS reject foreign character
+PASS reject invalid task status
+PASS reject broken request seal
+PASS reject altered device baseline
+PASS reject unlinked quality report
+PASS reject device verdict without recording
+PASS linked quality probe uses the completed task and matching state
+PASS offline media pass, device pending
+PASS detect width
+PASS detect height
+PASS detect fps
+PASS detect codec
+PASS detect container
+PASS detect audio
+PASS detect exportFrames
+PASS detect exportDurationMs
+PASS detect containerDurationMs
+PASS reject device measurement without recording
+PASS reject missing, placeholder or unbound capture metadata
+PASS reject missing, placeholder or unbound capture metadata
+PASS reject missing, placeholder or unbound capture metadata
+PASS reject missing, placeholder or unbound capture metadata
+PASS reject missing, placeholder or unbound capture metadata
+PASS five archive fields match registered capture and task state
+PASS nested task fields rejected in five-field archive
+PASS standalone capture cannot be reused in another state
+PASS full report binds archive to task state
+PASS fabricated archive rejected
+PASS capture archive binding assetAlias
+PASS capture archive binding sha256
+PASS capture archive binding capturedAt
+PASS capture archive binding deviceModel
+PASS capture archive binding firmwareVersion
+PASS reject capture replay changing logicalTaskId
+PASS reject capture replay changing attemptId
+PASS reject capture replay changing originalClipRef
+PASS bare ref without measurements also requires archive
+PASS impact window 100 ms, offset -1
+PASS impact window 100 ms, offset 0
+PASS impact window 100 ms, offset 1
+PASS impact window 100 ms, offset 99
+PASS impact window 100 ms, offset 100
+PASS impact window 100 ms, offset 101
+PASS impact window 4042 ms, offset -1
+PASS impact window 4042 ms, offset 0
+PASS impact window 4042 ms, offset 1
+PASS impact window 4042 ms, offset 4041
+PASS impact window 4042 ms, offset 4042
+PASS impact window 4042 ms, offset 4043
+PASS installed draft CLI: seven-state array only
+PASS both equivalent seven-state inputs
+PASS installed draft CLI: seven individual files
+PASS individual duplicate state rejected
+PASS individual missing state rejected
+PASS compiler CLI
+PASS validator CLI complete bundle
+PASS full CLI rejects handwritten device pass with unregistered label
+PASS documented five-field capture CLI exits zero
+PASS full CLI rejects mismatched deviceModel
+PASS full CLI rejects mismatched firmwareVersion
+PASS explicit full CLI
+PASS validator CLI missing state exits 1
+PASS quality CLI schema-valid report
+PASS quality CLI nonconforming probe exits 2 with report
+PASS installed registry digest rights-registry
+PASS installed registry digest capture-archive-registry
+OK 272 offline tests passed.

@@ -1,0 +1,13 @@
+[
+  {
+    "assetAlias": "DEMO-CAPTURE-01",
+    "sha256": "c8194beb6c785047d197821cb644629bc947d03140c82d4b8f00cf9c7b0fbd0b",
+    "capturedAt": "2026-12-01T10:00:00Z",
+    "deviceModel": "DEMO",
+    "firmwareVersion": "1.0",
+    "logicalTaskId": "DEMO-REVIEWED-TASK",
+    "attemptId": "DEMO-REVIEWED-ATTEMPT",
+    "originalClipRef": "DEMO-CLIP-01",
+    "state": "STRONG"
+  }
+]

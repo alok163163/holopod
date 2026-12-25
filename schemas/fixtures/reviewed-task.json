@@ -1,0 +1,83 @@
+{
+  "logicalTaskId": "DEMO-REVIEWED-TASK",
+  "characterId": "DEMO-01",
+  "identity": {
+    "assetSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "state": "STRONG",
+    "parameters": {
+      "durationSeconds": 5,
+      "ratio": "1:1",
+      "resolution": "720p",
+      "generateAudio": false,
+      "promptSha256": "15c03558bf2685bc66ad1928e69ace6022f5c73dd79cab81bcec662ca9ff6bcb",
+      "seed": 42
+    },
+    "modelVersion": "demo-fast-v1",
+    "skillVersion": "demo-skill-v5",
+    "compilerVersion": "demo-compiler-v1"
+  },
+  "idempotencyKey": "981f316636a7d367435aa2c45debe4aeebbb236d1c2615c0146e8bfd40076771",
+  "currency": "CNY",
+  "budgetLimitMinor": 400,
+  "maxRedraws": 1,
+  "redrawCount": 0,
+  "attempts": [
+    {
+      "attemptId": "DEMO-REVIEWED-ATTEMPT",
+      "redrawOf": null,
+      "redrawApprovalRef": null,
+      "originalTaskId": null,
+      "status": "SUCCEEDED",
+      "history": [
+        {
+          "status": "DRAFT",
+          "evidenceRef": null
+        },
+        {
+          "status": "APPROVED",
+          "evidenceRef": null
+        },
+        {
+          "status": "SUBMITTING",
+          "evidenceRef": null
+        },
+        {
+          "status": "SUBMITTED",
+          "evidenceRef": null
+        },
+        {
+          "status": "SUCCEEDED",
+          "evidenceRef": null
+        }
+      ],
+      "providerTaskId": "REMOTE-DEMO-02",
+      "reservedMinor": 0,
+      "spentMinor": 0,
+      "promptSnapshot": {
+        "text": "纯黑背景，固定镜头。角色保持正面，强拍前先移视线，右肩随右手向前，第四拍收住；裙摆稍后回落，末帧回到首帧站位。全身入画，保留袖口细节。",
+        "sha256": "15c03558bf2685bc66ad1928e69ace6022f5c73dd79cab81bcec662ca9ff6bcb"
+      },
+      "reconciliation": null,
+      "redrawApproval": null,
+      "requestSeal": {
+        "recordId": "SEAL-02",
+        "manifestId": "MANIFEST-01",
+        "orderId": "ORDER-01",
+        "batchId": "BATCH-01",
+        "logicalTaskId": "DEMO-REVIEWED-TASK",
+        "attemptId": "DEMO-REVIEWED-ATTEMPT",
+        "contentIdempotencyKey": "981f316636a7d367435aa2c45debe4aeebbb236d1c2615c0146e8bfd40076771",
+        "promptSha256": "15c03558bf2685bc66ad1928e69ace6022f5c73dd79cab81bcec662ca9ff6bcb",
+        "signerId": "request-sealer-01",
+        "signature": "cuNs4g0dWPPJOKwHc03S7gpPTiXLQFWs+Ax+aS17ngDvvOr1DLu323hK6sn30YxIMUHcHDoUN7ZgrC76vU6hDg=="
+      }
+    }
+  ],
+  "promptSnapshot": {
+    "text": "纯黑背景，固定镜头。角色保持正面，强拍前先移视线，右肩随右手向前，第四拍收住；裙摆稍后回落，末帧回到首帧站位。全身入画，保留袖口细节。",
+    "sha256": "15c03558bf2685bc66ad1928e69ace6022f5c73dd79cab81bcec662ca9ff6bcb"
+  },
+  "manifestId": "MANIFEST-01",
+  "orderId": "ORDER-01",
+  "batchId": "BATCH-01"
+}

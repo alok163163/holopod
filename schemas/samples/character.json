@@ -1,0 +1,33 @@
+{
+  "characterId": "DEMO-01",
+  "reference": {
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "version": "v1"
+  },
+  "visibleClothing": [
+    "正面白色上衣、深红裙摆"
+  ],
+  "unknownViews": [
+    "背部和袖口内侧未见"
+  ],
+  "confirmedPersonality": [
+    "沉静，听到强拍时集中注意"
+  ],
+  "motionLimits": [
+    "保持正面，肩部小幅侧转"
+  ],
+  "observableFacts": [
+    "双手位于身前"
+  ],
+  "creativeChoices": [
+    "强拍前先移视线"
+  ],
+  "rights": {
+    "scope": "internal_preview",
+    "basisRef": "DEMO-RIGHTS-01",
+    "reviewStatus": "approved",
+    "restrictions": [
+      "虚构样例仅限内部预览"
+    ]
+  }
+}

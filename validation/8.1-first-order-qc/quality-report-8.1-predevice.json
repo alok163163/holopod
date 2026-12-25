@@ -1,0 +1,129 @@
+{
+  "reportId": "QC-HP81-EXP006-FIRST-PREDEVICE",
+  "logicalTaskId": "HP81-EXP006-FIRST",
+  "attemptId": "ATT-01",
+  "originalClipRef": "ASSET-CLIP-HP81-EXP006-01",
+  "deviceRecordingRef": null,
+  "issues": [
+    {
+      "source": "original",
+      "timeMs": 0,
+      "detail": "[原片][失败拦截] 纯黑背景与全息悬浮感未达标（FAIL-001）：全片 0.000s–5.000s 持续存在明显顶中锥形棚灯光柱，纯背景顶中 ROI（y=0..45, x=300..660）亮度中位数 72.77–77.62（均值 76.71、P95 89.34–94.12、最大 98.98），远超 <=5 参考目标；远角暗区中位数 9.00–10.00"
+    },
+    {
+      "source": "original",
+      "timeMs": 0,
+      "detail": "[原片][失败拦截] 脚底倒影与全息悬浮感未达标（FAIL-003）：全片 0.000s–5.000s 存在可见光滑反光舞台地板、接触阴影、双鞋清晰镜面倒影及地面光池；纯脚下倒影 ROI（y=925..960, x=240..720）亮度中位数 31.50–41.05、P95 70.12–83.36、最大 175.34、>15 占比 98.52%–99.86%；鞋侧地板光池中位数 63.62–72.98"
+    },
+    {
+      "source": "original",
+      "timeMs": 1125,
+      "detail": "[原片][失败拦截] 特效时间窗提前越界（FAIL-005）：暖金光效于 F027（1.125s）首现、F028（1.167s）形成明显亮丝，较锁定半开窗口 [2.00s, 3.50s) 提前 875ms"
+    },
+    {
+      "source": "original",
+      "timeMs": 1417,
+      "detail": "[原片][失败拦截] 特效遮挡主体且破坏空间纵深（FAIL-005）：F032–F041（1.333s–1.708s）形成单道宽亮缠绕金光带直接横穿腰前、双流苏与右白毛袖口前景，F034（1.417s）腰前亮金像素达 3094 px（总亮金峰值 F040 达 6957 px），破坏后置分层与脸袖暗隙"
+    },
+    {
+      "source": "original",
+      "timeMs": 1667,
+      "detail": "[原片][失败拦截] 动作表现力存在可观测拍格偏移（FAIL-006）：起姿静立拖延至约 1.04s，3/4 侧转展臂峰值提前至 F040–F042（1.667s–1.750s），早于锁定 Beat 4（2.00s–2.50s）约半拍以上且缺少干脆急停制动"
+    },
+    {
+      "source": "original",
+      "timeMs": 3208,
+      "detail": "[原片][失败拦截] 动作表现力闭眼时长异常过长（FAIL-006）：F077（3.208s）至 F097（4.042s）连续闭眼 21 帧（875ms）至 F098（4.083s）方睁眼，观感偏困倦而非强节奏清晰眨眼"
+    }
+  ],
+  "checks": [
+    {
+      "item": "媒体封装与编码实测·原片·mp4_h264_960x960_24fps_yuv420p_none",
+      "result": "pass",
+      "source": "original"
+    },
+    {
+      "item": "恒帧率导出时长与容器覆盖校验·原片·121帧_5042ms",
+      "result": "pass",
+      "source": "original"
+    },
+    {
+      "item": "01-全息悬浮感·原片·顶中光柱与反光地板破坏悬浮前提",
+      "result": "fail",
+      "source": "original"
+    },
+    {
+      "item": "02-角色三维立体感·原片·3/4侧转与侧前柔光暗面层次成立且无刚体转台",
+      "result": "pass",
+      "source": "original"
+    },
+    {
+      "item": "03-空间纵深·原片·F032至F041金光带横穿腰前破坏后置特效层级",
+      "result": "fail",
+      "source": "original"
+    },
+    {
+      "item": "04-动作表现力·原片·身份服饰与合唇微笑优秀但存在可观测偏拍及875ms过长闭眼",
+      "result": "fail",
+      "source": "original"
+    },
+    {
+      "item": "05-纯黑背景·原片·顶中棚灯光柱中位数72.77至77.62远超目标",
+      "result": "fail",
+      "source": "original"
+    },
+    {
+      "item": "06-白衣过曝·原片·短袄牡丹纹与毛边清晰且裁顶255仅0至0.029%",
+      "result": "pass",
+      "source": "original"
+    },
+    {
+      "item": "07-脚底倒影·原片·可见光滑地板与鞋底镜面倒影且非黑占比98.52%至99.86%",
+      "result": "fail",
+      "source": "original"
+    },
+    {
+      "item": "08-特效遮挡·原片·1.125s提前现身且1.333s至1.708s绕腰前穿破坏暗隙",
+      "result": "fail",
+      "source": "original"
+    },
+    {
+      "item": "09-循环衔接·原片·F000与F120轮廓IoU93.98%质心偏移负4.82与负3.46px",
+      "result": "pass",
+      "source": "original"
+    },
+    {
+      "item": "onSiteObservation 全九维现场肉眼复盘·pending_device_test",
+      "result": "pending",
+      "source": "device"
+    },
+    {
+      "item": "lockedExposureObservation 全九维锁定曝光录像复盘·pending_device_test",
+      "result": "pending",
+      "source": "device"
+    },
+    {
+      "item": "可见播放时长与单条三连播接缝·pending_device_test",
+      "result": "pending",
+      "source": "device"
+    },
+    {
+      "item": "首次响应测量·pending_device_test",
+      "result": "pending",
+      "source": "device"
+    }
+  ],
+  "reworkReasons": [
+    "自动重绘上限为0，本条拦截停查止损且禁止扩成全七态",
+    "优先零付费验证 EXP-001（后处理清除顶中光柱并拉黑背景）与 EXP-002（后处理擦除脚下地板与鞋底倒影），并利用本片做 960x960 H.264 无声上机兼容性与 EXP-003 亮度标定",
+    "待 ALOK 另行审批预算后，针对二轮生成重构精简版提示词（移除正向词中反面提及光柱/地板/倒影等词根的触发风险、压缩总长度防权重稀释、测试纯黑无特效基线或强拆层后置微粒并修正过长闭眼与拍格）"
+  ],
+  "costs": [],
+  "retests": [],
+  "failureCaseIds": [
+    "FAIL-001",
+    "FAIL-003",
+    "FAIL-005",
+    "FAIL-006"
+  ]
+}

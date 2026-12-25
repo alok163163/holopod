@@ -1,0 +1,44 @@
+{
+  "reportId": "QC-01",
+  "logicalTaskId": "DEMO-REVIEWED-TASK",
+  "originalClipRef": "DEMO-CLIP-01",
+  "deviceRecordingRef": "DEMO-CAPTURE-01",
+  "issues": [
+    {
+      "source": "device",
+      "timeMs": 1800,
+      "detail": "袖口高光遮住衣褶"
+    }
+  ],
+  "checks": [
+    {
+      "item": "衣褶辨识",
+      "result": "fail",
+      "source": "device"
+    }
+  ],
+  "reworkReasons": [
+    "保留脸部亮度，降低袖口高光"
+  ],
+  "costs": [
+    {
+      "attemptId": "DEMO-REVIEWED-ATTEMPT",
+      "category": "generation",
+      "currency": "CNY",
+      "amountMinor": 0,
+      "basis": "离线模拟，无实际支出"
+    }
+  ],
+  "retests": [
+    {
+      "recordingRef": "DEMO-CAPTURE-02",
+      "conditions": "固定设备亮度、曝光、机位，单改袖口高光",
+      "result": "pass",
+      "observation": "衣褶可辨，面部细节保留"
+    }
+  ],
+  "failureCaseIds": [
+    "DEMO-FAIL-01"
+  ],
+  "attemptId": "DEMO-REVIEWED-ATTEMPT"
+}

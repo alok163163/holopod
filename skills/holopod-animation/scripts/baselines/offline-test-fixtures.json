@@ -1,0 +1,349 @@
+{
+  "character": {
+    "characterId": "DEMO-01",
+    "reference": {
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "v1"
+    },
+    "visibleClothing": [
+      "正面白色上衣、深红裙摆"
+    ],
+    "unknownViews": [
+      "背部和袖口内侧未见"
+    ],
+    "confirmedPersonality": [
+      "沉静，听到强拍时集中注意"
+    ],
+    "motionLimits": [
+      "保持正面，肩部小幅侧转"
+    ],
+    "observableFacts": [
+      "双手位于身前"
+    ],
+    "creativeChoices": [
+      "强拍前先移视线"
+    ],
+    "rights": {
+      "scope": "internal_preview",
+      "basisRef": "DEMO-RIGHTS-01",
+      "reviewStatus": "approved",
+      "restrictions": [
+        "虚构样例仅限内部预览"
+      ]
+    }
+  },
+  "motion-plan": {
+    "planId": "PLAN-01",
+    "characterId": "DEMO-01",
+    "state": "STRONG",
+    "beat": {
+      "bpm": 120,
+      "count": 8
+    },
+    "gaze": "先看右前方，再回镜头",
+    "expression": "抿唇后放松",
+    "weight": "左移后归中",
+    "depth": "脚离地稳定，右手略前伸",
+    "actionOrder": [
+      "先转眼，再随肩前伸，最后回收"
+    ],
+    "effectsTiming": "第四拍袖边短暂提亮",
+    "settle": "第八拍归中，回到起姿",
+    "loopSeam": "末帧与首帧站位、朝向和节拍相位连续",
+    "impactDelayMs": null,
+    "observableFacts": [
+      "双手位于身前"
+    ],
+    "confirmedSettings": [
+      "强拍时集中注意"
+    ],
+    "creativeChoices": [
+      "前四拍前伸，后四拍收回"
+    ]
+  },
+  "quality-report": {
+    "reportId": "QC-01",
+    "logicalTaskId": "DEMO-REVIEWED-TASK",
+    "originalClipRef": "DEMO-CLIP-01",
+    "deviceRecordingRef": "DEMO-CAPTURE-01",
+    "issues": [
+      {
+        "source": "device",
+        "timeMs": 1800,
+        "detail": "袖口高光遮住衣褶"
+      }
+    ],
+    "checks": [
+      {
+        "item": "衣褶辨识",
+        "result": "fail",
+        "source": "device"
+      }
+    ],
+    "reworkReasons": [
+      "保留脸部亮度，降低袖口高光"
+    ],
+    "costs": [
+      {
+        "attemptId": "DEMO-REVIEWED-ATTEMPT",
+        "category": "generation",
+        "currency": "CNY",
+        "amountMinor": 0,
+        "basis": "离线模拟，无实际支出"
+      }
+    ],
+    "retests": [
+      {
+        "recordingRef": "DEMO-CAPTURE-02",
+        "conditions": "固定设备亮度、曝光、机位，单改袖口高光",
+        "result": "pass",
+        "observation": "衣褶可辨，面部细节保留"
+      }
+    ],
+    "failureCaseIds": [
+      "DEMO-FAIL-01"
+    ],
+    "attemptId": "DEMO-REVIEWED-ATTEMPT"
+  },
+  "device-profile": {
+    "profileId": "DEVICE-DRAFT",
+    "status": "pending_device_test",
+    "container": "mp4",
+    "codec": "hevc",
+    "width": 720,
+    "height": 720,
+    "fps": 24,
+    "pixelFormat": "yuv420p / tv / BT.709",
+    "audio": "aac",
+    "background": "检查连片灰幕、脚下光盘和越界特效",
+    "safeArea": {
+      "left": null,
+      "top": null,
+      "right": null,
+      "bottom": null
+    },
+    "states": {
+      "IDLE": {
+        "fileName": "HIST-CLIP-02.mp4",
+        "playMode": "loop",
+        "preemption": "验证鼓点抢占",
+        "switchRule": "测试相邻态与突变切换",
+        "modelRequestSeconds": 5,
+        "exportFrames": 121,
+        "exportDurationMs": 5042,
+        "devicePlaybackMs": null,
+        "triggerLatencyMs": null,
+        "impactLatencyMs": null,
+        "providerReportedDurationMs": null,
+        "containerDurationMs": 5060,
+        "fileSha256": "06b645b7194164357ae8c22cef6112497d6eb9692f35c929526debbc398b7f97"
+      },
+      "AMBIENT": {
+        "fileName": "HIST-CLIP-04.mp4",
+        "playMode": "loop",
+        "preemption": "验证鼓点抢占",
+        "switchRule": "测试相邻态与突变切换",
+        "modelRequestSeconds": 7,
+        "exportFrames": 169,
+        "exportDurationMs": 7042,
+        "devicePlaybackMs": null,
+        "triggerLatencyMs": null,
+        "impactLatencyMs": null,
+        "providerReportedDurationMs": null,
+        "containerDurationMs": 7060,
+        "fileSha256": "56de1e0e2367ef7fcb7fe77382fd278186e5677f53781b7b922c39c56bfc1e49"
+      },
+      "SOFT": {
+        "fileName": "HIST-CLIP-03.mp4",
+        "playMode": "loop",
+        "preemption": "验证鼓点抢占",
+        "switchRule": "测试相邻态与突变切换",
+        "modelRequestSeconds": 5,
+        "exportFrames": 121,
+        "exportDurationMs": 5042,
+        "devicePlaybackMs": null,
+        "triggerLatencyMs": null,
+        "impactLatencyMs": null,
+        "providerReportedDurationMs": null,
+        "containerDurationMs": 5060,
+        "fileSha256": "00966e2516d289de67868d4b7ff9c0dc4e49df2eb666d1bbadaa634d0cb6f6ce"
+      },
+      "RHYTHM": {
+        "fileName": "HIST-CLIP-05.mp4",
+        "playMode": "loop",
+        "preemption": "验证鼓点抢占",
+        "switchRule": "测试相邻态与突变切换",
+        "modelRequestSeconds": 6,
+        "exportFrames": 145,
+        "exportDurationMs": 6042,
+        "devicePlaybackMs": null,
+        "triggerLatencyMs": null,
+        "impactLatencyMs": null,
+        "providerReportedDurationMs": null,
+        "containerDurationMs": 6060,
+        "fileSha256": "4c9546451c31eeb4cc71a69b278ed6c632c75eef18c6ac1fa1712a541679ae61"
+      },
+      "STRONG": {
+        "fileName": "HIST-CLIP-01.mp4",
+        "playMode": "loop",
+        "preemption": "验证鼓点抢占",
+        "switchRule": "测试相邻态与突变切换",
+        "modelRequestSeconds": 5,
+        "exportFrames": 121,
+        "exportDurationMs": 5042,
+        "devicePlaybackMs": null,
+        "triggerLatencyMs": null,
+        "impactLatencyMs": null,
+        "providerReportedDurationMs": null,
+        "containerDurationMs": 5060,
+        "fileSha256": "e19f874bdf5ae27fd053b6279a47d148470d980a293a6af554985af155867cb5"
+      },
+      "CLIMAX": {
+        "fileName": "HIST-CLIP-06.mp4",
+        "playMode": "loop",
+        "preemption": "验证鼓点抢占",
+        "switchRule": "测试相邻态与突变切换",
+        "modelRequestSeconds": 6,
+        "exportFrames": 145,
+        "exportDurationMs": 6042,
+        "devicePlaybackMs": null,
+        "triggerLatencyMs": null,
+        "impactLatencyMs": null,
+        "providerReportedDurationMs": null,
+        "containerDurationMs": 6060,
+        "fileSha256": "da1f1e1d5dfb53a20356a44012cd92a8225f05d091a74e352175368bde7ac3a7"
+      },
+      "BEAT": {
+        "fileName": "HIST-CLIP-07.mp4",
+        "playMode": "once",
+        "preemption": "验证单次打断与连续重触发",
+        "switchRule": "测试结束后回落前态",
+        "modelRequestSeconds": 4,
+        "exportFrames": 97,
+        "exportDurationMs": 4042,
+        "devicePlaybackMs": null,
+        "triggerLatencyMs": null,
+        "impactLatencyMs": null,
+        "providerReportedDurationMs": null,
+        "containerDurationMs": 4060,
+        "fileSha256": "a420bb042a3c96e8a08c3b166e96a368bc2d12911222a5e341d5ae5295daef94"
+      }
+    },
+    "deviceModel": "DEMO",
+    "firmwareVersion": "1.0",
+    "measurementRef": null,
+    "historicalEncodings": {
+      "thirdEdition": {
+        "source": "HIST-V3-720P-BATCH",
+        "width": 720,
+        "height": 720,
+        "fps": 24,
+        "container": "mp4",
+        "codec": "hevc",
+        "audio": "aac",
+        "audioKbps": 2
+      },
+      "yixiV4": {
+        "source": "HIST-V4-960P-BATCH",
+        "width": 960,
+        "height": 960,
+        "fps": 24,
+        "container": "mp4",
+        "codec": "h264",
+        "audio": "none",
+        "audioKbps": null
+      }
+    },
+    "probeBaselineSha256": "10e51720f93cb0bc989d82e763f3f10a6fa70abc6262b374c85d3c9f4858d527"
+  },
+  "task": {
+    "logicalTaskId": "DEMO-REVIEWED-TASK",
+    "characterId": "DEMO-01",
+    "identity": {
+      "assetSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "state": "STRONG",
+      "parameters": {
+        "durationSeconds": 5,
+        "ratio": "1:1",
+        "resolution": "720p",
+        "generateAudio": false,
+        "promptSha256": "15c03558bf2685bc66ad1928e69ace6022f5c73dd79cab81bcec662ca9ff6bcb",
+        "seed": 42
+      },
+      "modelVersion": "demo-fast-v1",
+      "skillVersion": "demo-skill-v5",
+      "compilerVersion": "demo-compiler-v1"
+    },
+    "idempotencyKey": "981f316636a7d367435aa2c45debe4aeebbb236d1c2615c0146e8bfd40076771",
+    "currency": "CNY",
+    "budgetLimitMinor": 400,
+    "maxRedraws": 1,
+    "redrawCount": 0,
+    "attempts": [
+      {
+        "attemptId": "DEMO-REVIEWED-ATTEMPT",
+        "redrawOf": null,
+        "redrawApprovalRef": null,
+        "originalTaskId": null,
+        "status": "SUCCEEDED",
+        "history": [
+          {
+            "status": "DRAFT",
+            "evidenceRef": null
+          },
+          {
+            "status": "APPROVED",
+            "evidenceRef": null
+          },
+          {
+            "status": "SUBMITTING",
+            "evidenceRef": null
+          },
+          {
+            "status": "SUBMITTED",
+            "evidenceRef": null
+          },
+          {
+            "status": "SUCCEEDED",
+            "evidenceRef": null
+          }
+        ],
+        "providerTaskId": "REMOTE-DEMO-02",
+        "reservedMinor": 0,
+        "spentMinor": 0,
+        "promptSnapshot": {
+          "text": "纯黑背景，固定镜头。角色保持正面，强拍前先移视线，右肩随右手向前，第四拍收住；裙摆稍后回落，末帧回到首帧站位。全身入画，保留袖口细节。",
+          "sha256": "15c03558bf2685bc66ad1928e69ace6022f5c73dd79cab81bcec662ca9ff6bcb"
+        },
+        "reconciliation": null,
+        "redrawApproval": null,
+        "requestSeal": {
+          "recordId": "SEAL-02",
+          "manifestId": "MANIFEST-01",
+          "orderId": "ORDER-01",
+          "batchId": "BATCH-01",
+          "logicalTaskId": "DEMO-REVIEWED-TASK",
+          "attemptId": "DEMO-REVIEWED-ATTEMPT",
+          "contentIdempotencyKey": "981f316636a7d367435aa2c45debe4aeebbb236d1c2615c0146e8bfd40076771",
+          "promptSha256": "15c03558bf2685bc66ad1928e69ace6022f5c73dd79cab81bcec662ca9ff6bcb",
+          "signerId": "request-sealer-01",
+          "signature": "cuNs4g0dWPPJOKwHc03S7gpPTiXLQFWs+Ax+aS17ngDvvOr1DLu323hK6sn30YxIMUHcHDoUN7ZgrC76vU6hDg=="
+        }
+      }
+    ],
+    "promptSnapshot": {
+      "text": "纯黑背景，固定镜头。角色保持正面，强拍前先移视线，右肩随右手向前，第四拍收住；裙摆稍后回落，末帧回到首帧站位。全身入画，保留袖口细节。",
+      "sha256": "15c03558bf2685bc66ad1928e69ace6022f5c73dd79cab81bcec662ca9ff6bcb"
+    },
+    "manifestId": "MANIFEST-01",
+    "orderId": "ORDER-01",
+    "batchId": "BATCH-01"
+  },
+  "schemaHashes": {
+    "character.json": "d49f38e93fb24c9b65fbf61da0efa21b0e26ba772733e084d79040da3d7416c4",
+    "device-profile.json": "06e06b79df5c0701743a1c4940f4d51048649480a830e446906afc2f4b30534b",
+    "generation-task.json": "7e30f2daceed212e9ca8cff07818cc57722f8cce2383f0775c9a995a7f01a721",
+    "motion-plan.json": "0ff5b11bef7079e60d6b88a72b9bdfead1fbe8e6a7d6387ab4f562de31a70620",
+    "quality-report.json": "2db006fb6df29eceb4dcb3244e839baa9723bf10c79d8de2da8f82a598f32ccd"
+  }
+}
